@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery Layout</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Photo Gallery Specific Styles */
+
+        /* Gallery intro banner */
+        .gallery-banner {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .gallery-banner h2 { color: white; font-size: 2rem; margin-bottom: 0.5rem; }
+
+        /* Gallery container using CSS Grid */
+        .gallery-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .gallery-container h2 { color: #f5576c; margin-bottom: 1.5rem; }
+
+        /* Masonry-style grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Each gallery item */
+        .gallery-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        /* Placeholder image using CSS */
+        .gallery-img {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        /* Different colors for each image placeholder */
+        .gallery-item:nth-child(1) .gallery-img { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .gallery-item:nth-child(2) .gallery-img { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .gallery-item:nth-child(3) .gallery-img { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .gallery-item:nth-child(4) .gallery-img { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+        .gallery-item:nth-child(5) .gallery-img { background: linear-gradient(135deg, #fa709a, #fee140); }
+        .gallery-item:nth-child(6) .gallery-img { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
+        .gallery-item:nth-child(7) .gallery-img { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
+        .gallery-item:nth-child(8) .gallery-img { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); }
+        .gallery-item:nth-child(9) .gallery-img { background: linear-gradient(135deg, #d4fc79, #96e6a1); }
+
+        .gallery-caption {
+            padding: 1rem;
+        }
+
+        .gallery-caption h3 { color: #333; margin-bottom: 0.3rem; font-size: 1rem; }
+        .gallery-caption p  { color: #777; font-size: 0.9rem; }
+
+        /* Featured large item */
+        .gallery-item.featured {
+            grid-column: span 2;
+        }
+
+        .gallery-item.featured .gallery-img { height: 300px; }
+
+        @media (max-width: 600px) {
+            .gallery-item.featured { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header>
+        <nav>
+            <h1>Photo Gallery Layout</h1>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="website-layout.html">Website Layout</a></li>
+                <li><a href="photo-gallery.html">Photo Gallery</a></li>
+                <li><a href="card-layout.html">Card Layout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Gallery Banner -->
+    <section class="gallery-banner">
+        <h2>📸 Photo Gallery</h2>
+        <p>A responsive photo gallery layout using CSS Grid</p>
+    </section>
+
+    <!-- Gallery Grid -->
+    <main class="gallery-container">
+        <h2>My Gallery</h2>
+        <div class="gallery-grid">
+
+            <!-- Featured item spans 2 columns -->
+            <div class="gallery-item featured">
+                <div class="gallery-img">🌄</div>
+                <div class="gallery-caption">
+                    <h3>Featured: Mountain Sunrise</h3>
+                    <p>A breathtaking view of the mountains at dawn</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="gallery-img">🌊</div>
+                <div class="gallery-caption">
+                    <h3>Ocean Waves</h3>
+                    <p>Calm ocean waves on a sunny day</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="gallery-img">🌲</div>
+                <div class="gallery-caption">
+                    <h3>Forest Path</h3>
+                    <p>A peaceful walk through the forest</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="gallery-img">🌸</div>
+                <div class="gallery-caption">
+                    <h3>Spring Flowers</h3>
+                    <p>Colorful flowers blooming in spring</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="gallery-img">🏙️</div>
+                <div class="gallery-caption">
+                    <h3>City Skyline</h3>
+                    <p>The city lights at night</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="gallery-img">🌅</div>
+                <div class="gallery-caption">
+                    <h3>Sunset Beach</h3>
+                    <p>Golden hour at the beach</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="gallery-img">🏔️</div>
+                <div class="gallery-caption">
+                    <h3>Snow Peaks</h3>
+                    <p>Snow-capped mountain peaks</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="gallery-img">🌿</div>
+                <div class="gallery-caption">
+                    <h3>Green Valley</h3>
+                    <p>Lush green valley in summer</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Day 01 HTML CSS Practice | Created by Devraj</p>
+    </footer>
+</body>
+</html>
