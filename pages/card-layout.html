@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Layout</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Card Layout Specific Styles */
+
+        /* Page banner */
+        .card-banner {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .card-banner h2 { color: white; font-size: 2rem; margin-bottom: 0.5rem; }
+
+        /* Cards container */
+        .cards-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .cards-container h2 { color: #38a169; margin-bottom: 1.5rem; }
+
+        /* Card grid using Flexbox */
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: flex-start;
+        }
+
+        /* Individual card */
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            width: calc(33.333% - 1rem);
+            min-width: 260px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        /* Card header image area */
+        .card-header {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        /* Unique gradient per card */
+        .card:nth-child(1) .card-header { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .card:nth-child(2) .card-header { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .card:nth-child(3) .card-header { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .card:nth-child(4) .card-header { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+        .card:nth-child(5) .card-header { background: linear-gradient(135deg, #fa709a, #fee140); }
+        .card:nth-child(6) .card-header { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
+
+        /* Card body */
+        .card-body {
+            padding: 1.5rem;
+            flex: 1;
+        }
+
+        .card-body h3 { color: #333; margin-bottom: 0.5rem; }
+        .card-body p  { color: #666; font-size: 0.95rem; line-height: 1.5; }
+
+        /* Card tags */
+        .card-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            background: #e8f5e9;
+            color: #38a169;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Card footer */
+        .card-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-btn {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .card-btn:hover { opacity: 0.85; }
+
+        .card-meta { color: #999; font-size: 0.85rem; }
+
+        /* Profile card section */
+        .profile-section { margin-top: 3rem; }
+        .profile-section h2 { color: #38a169; margin-bottom: 1.5rem; }
+
+        .profile-cards {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 2rem;
+            text-align: center;
+            width: calc(25% - 1.2rem);
+            min-width: 200px;
+            transition: transform 0.3s;
+        }
+
+        .profile-card:hover { transform: translateY(-5px); }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+            color: white;
+        }
+
+        .profile-card:nth-child(1) .avatar { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .profile-card:nth-child(2) .avatar { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .profile-card:nth-child(3) .avatar { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .profile-card:nth-child(4) .avatar { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+
+        .profile-card h3 { color: #333; margin-bottom: 0.3rem; }
+        .profile-card .role { color: #38a169; font-size: 0.9rem; margin-bottom: 0.8rem; }
+        .profile-card p { color: #666; font-size: 0.85rem; }
+
+        @media (max-width: 900px) {
+            .card { width: calc(50% - 0.75rem); }
+            .profile-card { width: calc(50% - 0.75rem); }
+        }
+
+        @media (max-width: 600px) {
+            .card { width: 100%; }
+            .profile-card { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header>
+        <nav>
+            <h1>Card Layout</h1>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="website-layout.html">Website Layout</a></li>
+                <li><a href="photo-gallery.html">Photo Gallery</a></li>
+                <li><a href="card-layout.html">Card Layout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Banner -->
+    <section class="card-banner">
+        <h2>🃏 Card Layout Practice</h2>
+        <p>Responsive card layouts using CSS Flexbox</p>
+    </section>
+
+    <!-- Blog/Content Cards -->
+    <main class="cards-container">
+        <h2>Blog Cards</h2>
+        <div class="cards-grid">
+
+            <article class="card">
+                <div class="card-header">📝</div>
+                <div class="card-body">
+                    <h3>HTML Basics</h3>
+                    <p>Learn the fundamentals of HTML including tags, attributes, and semantic elements for building web pages.</p>
+                    <div class="card-tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">Beginner</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="card-meta">5 min read</span>
+                    <a href="#" class="card-btn">Read More</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-header">🎨</div>
+                <div class="card-body">
+                    <h3>CSS Styling</h3>
+                    <p>Explore CSS properties, selectors, and how to style your HTML elements to create beautiful web pages.</p>
+                    <div class="card-tags">
+                        <span class="tag">CSS</span>
+                        <span class="tag">Design</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="card-meta">8 min read</span>
+                    <a href="#" class="card-btn">Read More</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-header">📐</div>
+                <div class="card-body">
+                    <h3>Flexbox Layout</h3>
+                    <p>Master CSS Flexbox to create flexible, responsive layouts that adapt to any screen size effortlessly.</p>
+                    <div class="card-tags">
+                        <span class="tag">Flexbox</span>
+                        <span class="tag">Layout</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="card-meta">10 min read</span>
+                    <a href="#" class="card-btn">Read More</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-header">🔲</div>
+                <div class="card-body">
+                    <h3>CSS Grid</h3>
+                    <p>Learn CSS Grid to build complex two-dimensional layouts with rows and columns easily.</p>
+                    <div class="card-tags">
+                        <span class="tag">Grid</span>
+                        <span class="tag">Layout</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="card-meta">12 min read</span>
+                    <a href="#" class="card-btn">Read More</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-header">📱</div>
+                <div class="card-body">
+                    <h3>Responsive Design</h3>
+                    <p>Build websites that look great on all devices using media queries and responsive design principles.</p>
+                    <div class="card-tags">
+                        <span class="tag">Responsive</span>
+                        <span class="tag">Mobile</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="card-meta">7 min read</span>
+                    <a href="#" class="card-btn">Read More</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-header">✨</div>
+                <div class="card-body">
+                    <h3>CSS Animations</h3>
+                    <p>Add life to your web pages with CSS transitions and animations for a polished user experience.</p>
+                    <div class="card-tags">
+                        <span class="tag">Animation</span>
+                        <span class="tag">CSS</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="card-meta">9 min read</span>
+                    <a href="#" class="card-btn">Read More</a>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- Profile Cards Section -->
+        <section class="profile-section">
+            <h2>Team Cards</h2>
+            <div class="profile-cards">
+                <div class="profile-card">
+                    <div class="avatar">👨‍💻</div>
+                    <h3>Devraj</h3>
+                    <p class="role">Frontend Developer</p>
+                    <p>Passionate about building clean and responsive web interfaces.</p>
+                </div>
+                <div class="profile-card">
+                    <div class="avatar">👩‍🎨</div>
+                    <h3>Priya</h3>
+                    <p class="role">UI Designer</p>
+                    <p>Creates beautiful and user-friendly design systems.</p>
+                </div>
+                <div class="profile-card">
+                    <div class="avatar">👨‍🔬</div>
+                    <h3>Arjun</h3>
+                    <p class="role">Backend Developer</p>
+                    <p>Builds robust APIs and server-side applications.</p>
+                </div>
+                <div class="profile-card">
+                    <div class="avatar">👩‍💼</div>
+                    <h3>Sneha</h3>
+                    <p class="role">Project Manager</p>
+                    <p>Keeps the team on track and delivers projects on time.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Day 01 HTML CSS Practice | Created by Devraj</p>
+    </footer>
+</body>
+</html>
